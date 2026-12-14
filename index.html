@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>County child care in Nebraska | Nebraska Journalism AI Workshop</title>
+  <meta name="claude:search" content="A data app showing how much licensed child care each Nebraska county and city has, from the state's monthly child care roster. Readers pick or search a county to see providers, licensed slots, month-to-month change, subsidy share, and providers that opened or closed. Minimal black-and-white styling with sortable tables and CSV downloads.">
+  <meta name="description" content="How much licensed child care each Nebraska county and community has, and how it changes month to month.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the data</a>
+  <header class="site">
+    <div class="wrap"><a class="wordmark" href="https://github.com/nebraska-journalism-ai">Nebraska Journalism AI Workshop</a></div>
+  </header>
+
+  <main id="main" class="wrap">
+    <h1>How much child care does your county have?</h1>
+    <p class="lede">Licensed child care providers and the number of children they are licensed to care for, by county and community, from the state's monthly roster. Built for local newsrooms tracking child care where they cover.</p>
+
+    <section aria-labelledby="state-h" class="statewide">
+      <h2 id="state-h" class="visually-hidden">Statewide</h2>
+      <div class="stats" id="statewide"></div>
+    </section>
+
+    <section aria-labelledby="pick-h" class="controls">
+      <h2 id="pick-h">Pick a place</h2>
+      <div class="row">
+        <label for="search">Search counties and cities</label>
+        <input id="search" type="search" placeholder="Type a county or city, like Custer or Broken Bow" autocomplete="off">
+      </div>
+      <div class="row">
+        <label for="county">County</label>
+        <select id="county"><option value="">All counties</option></select>
+      </div>
+    </section>
+
+    <section aria-live="polite" id="view"></section>
+
+    <section class="downloads" aria-labelledby="dl-h">
+      <h2 id="dl-h">Download</h2>
+      <ul>
+        <li><button type="button" id="dl-view">What you're looking at (CSV)</button></li>
+        <li><a href="data/latest.csv" download>Every provider in the newest roster (CSV)</a></li>
+      </ul>
+    </section>
+
+    <section class="about" aria-labelledby="about-h">
+      <h2 id="about-h">About the data</h2>
+      <p id="asof"></p>
+      <ul>
+        <li><strong>Licensed slots</strong> is the capacity on each provider's state license: the most children it may care for at once. It is not enrollment, and it includes before- and after-school care for children up to 13.</li>
+        <li><strong>Opened and closed</strong> compare license numbers between the two newest monthly rosters. A provider that changed license type or renewed under a new number shows as one closing and one opening.</li>
+        <li>License-exempt care, such as some school programs and relatives caring for children, is not on the roster.</li>
+        <li>The roster is a PDF that the Workshop parses each month; parsing errors are possible. Check a surprising number against the <a href="https://dhhs.ne.gov/licensure/Documents/ChildCareRoster.pdf">state's roster</a> before you publish it.</li>
+      </ul>
+      <p>Source: Nebraska Department of Health and Human Services, Child Care Licensing Roster. Data and code: <a id="repo-link" href="https://github.com/nebraska-journalism-ai/dhhs-child-care-roster">dhhs-child-care-roster</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <p class="name">Nebraska Journalism AI Workshop</p>
+      <p>Open data and tools for Nebraska newsrooms.</p>
+      <p>In partnership with the College of Journalism and Mass Communications, University of Nebraska&ndash;Lincoln.</p>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
